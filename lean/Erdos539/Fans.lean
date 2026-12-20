@@ -2,11 +2,16 @@
 Copyright 2026 Sarim Sarfraz
 SPDX-License-Identifier: Apache-2.0
 -/
-import Erdos539.PositiveDiff
-import Mathlib.Data.Finset.Lattice.Fold
-import Mathlib.Data.Finset.Max
-import Mathlib.Algebra.Order.Group.MinMax
-import Mathlib.Tactic.Linarith
+/- Module header and exports updated for Lean 4.37.1 by OpenAI Codex for the Juan Soriano project. -/
+module
+
+public import Erdos539.PositiveDiff
+public import Mathlib.Data.Finset.Lattice.Fold
+public import Mathlib.Data.Finset.Max
+public import Mathlib.Algebra.Order.Group.MinMax
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 namespace Erdos539Geometry
 noncomputable section

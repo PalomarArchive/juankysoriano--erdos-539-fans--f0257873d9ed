@@ -1,12 +1,12 @@
-# The logarithmic correction in Erdős Problem 539
+# Gcd quotients in Erdős Problem 539
 
-**Juan Soriano ([@juankysoriano](https://github.com/juankysoriano)), project lead** · 20 December 2026
+**Palomar comparison for [release v1.1.0](https://github.com/juankysoriano/erdos-539-fans/releases/tag/v1.1.0)** · [Juan Soriano](https://github.com/juankysoriano), project lead · New mathematics, formalization, checks and writing by OpenAI Codex (GPT-6).
 
-Mathematics, Lean proofs, checks and writing by OpenAI Codex (GPT-6).
+[Statements](lean/FansChallenge.lean) · [Proofs](lean/FansSolution.lean) · [Four-page supplement](paper/scale.pdf) · [Sources and credit](formalization.yaml)
 
-[Main article](paper/fans.pdf) · [Supplement](paper/scale.pdf) · [Lean theorem](lean/Scale.lean#L156-L180) · [How to check it](review/scale.md) · [Release](https://github.com/juankysoriano/erdos-539-fans/releases/tag/v1.1.0)
+The comparison covers two lower bounds with exponent denominator **2080**. In the first, the inputs are all ordered pairs of a nonempty finite set of positive integers. In the second, zero is permitted. A set of size $n+1$ with $n\ge1$ then has at least $n$ positive elements, so we apply the formula with $n$ in the bound. Natural-number division evaluates $0/0$ to zero in Lean.
 
-**New in v1.1.0.** Lean now checks the lower bound needed for the conjectured scale, starting with an arbitrary finite set of positive integers. The [four-page supplement](paper/scale.pdf) gives the argument and an explicit constant. The stronger constant in the [original article](paper/fans.pdf) still has a written proof.
+The project includes the proofs. The two deliberate placeholders are confined to the separate statement file that Comparator reads. The solution imports the proved development and has no dependency on that statement file. This branch uses Lean 4.37.1 and the module system. The attached papers describe the original releases. The proof with 184 and the cited upper bound are outside the comparison. Novelty is unknown.
 
 ## Result
 
@@ -43,7 +43,7 @@ The [formal proof](review/scale.md) uses equal weights and groups the points by 
 | Matching upper scale | [Schmitt et al., Appendix A](https://arxiv.org/pdf/2607.09474#page=11) and the exposition in Section 7 of the article |
 | The order of the logarithmic correction | Combine the lower bound with the cited upper bound. This last comparison is written. |
 
-Use Lean 4.34.1 with Elan and Python 3.10 or later. From the repository root run
+Use Lean 4.37.1 with Elan and Python 3.10 or later. From the repository root run
 
 ~~~sh
 lake exe cache get $(cat review/mathlib.txt)

@@ -1,0 +1,13 @@
+{
+  "challenge_module": "FansChallenge",
+  "solution_module": "FansSolution",
+  "theorem_names": [
+    "Palomar539.positive_lower",
+    "Palomar539.including_zero"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

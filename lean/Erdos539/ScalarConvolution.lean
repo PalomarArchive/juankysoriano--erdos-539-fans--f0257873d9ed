@@ -3,9 +3,14 @@ Copyright 2026 Sarim Sarfraz
 SPDX-License-Identifier: Apache-2.0
 Imports updated for Lean 4.34.1 by OpenAI Codex for the Juan Soriano project.
 -/
-import Erdos539.ElementarySumsets
-import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Algebra.BigOperators.Intervals
+/- Module header and exports updated for Lean 4.37.1 by OpenAI Codex for the Juan Soriano project. -/
+module
+
+public import Erdos539.ElementarySumsets
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Algebra.BigOperators.Intervals
+
+@[expose] public section
 
 namespace Erdos539Geometry
 noncomputable section

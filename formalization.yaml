@@ -1,0 +1,168 @@
+version: "v0.4"
+
+project:
+  name: "An explicit lower bound for gcd quotient sets in Erdős Problem 539"
+  description: >-
+    How many distinct quotients a/gcd(a,b) must occur among the ordered pairs
+    of a finite set of positive integers? For every nonempty set of size n,
+    the number is at least sqrt(n/2) times 2 raised to the square root of
+    (log base 2 of n)/2080. For a set of n+1 nonnegative integers the same
+    bound holds for n at least one. The proof combines two directions of
+    positive differences of prime exponent vectors. It supplies the lower
+    bound in Conjecture 1.5 of Sarfraz and Ahmed. Together with a known upper
+    bound it determines the order of the logarithm of the ratio of the minimum
+    to sqrt(n). The upper bound and the asymptotic comparison are outside the
+    two formal statements. The order of the minimum up to a constant multiplier
+    remains open here.
+  authors: ["Juan Soriano"]
+  responsible_maintainers: ["Juan Soriano"]
+  license: Apache-2.0
+
+sources:
+  - title: "Two directions suffice for the logarithmic correction"
+    contributors:
+      - name: "Juan Soriano"
+        role: "Initiated the project and directs the research and publication process"
+      - name: "OpenAI Codex (GPT-6)"
+        role: "Derived the mathematical proof, formalized it and wrote the supplement"
+    id: "https://github.com/juankysoriano/erdos-539-fans/blob/ffa3e8cd1239de94dc5efd07eb2fd7285d5217b2/paper/scale.pdf"
+    type: paper
+    location: "Sections 1 to 4, equation (1) and the paragraph on allowing zero"
+    relationship: formalizes
+    note: >-
+      The supplement and its Lean proof were developed together for this
+      project. This is a port of that formal proof to a newer Lean toolchain.
+    license: CC-BY-4.0
+  - title: "The logarithmic correction in Erdős Problem 539"
+    id: "https://github.com/juankysoriano/erdos-539-fans/blob/a0b4c06955ec586cd7e471dbb6f876269b0d48d7/paper/fans.pdf"
+    type: paper
+    location: "Sections 2 to 6"
+    relationship: adapts
+    note: >-
+      The two directions are retained. The proof here uses equal weights,
+      a different partition and the earlier dimension estimate. The constant
+      184 from that article is replaced by 2080.
+    license: CC-BY-4.0
+  - title: "Gcd quotients: a quantitative lower bound and sharp fixed-dimensional orders"
+    authors: ["Sarim Sarfraz", "Wali Ahmed"]
+    id: "https://doi.org/10.5281/zenodo.23481037"
+    type: paper
+    location: "Conjecture 1.5, Lemma 4.1 and Theorem 7.1"
+    relationship: adapts
+    note: >-
+      We apply their fan composition separately in the two directions and
+      use their elementary dimension theorem. The new lower bound removes
+      the log log factor in the exponent of their unrestricted estimate.
+    author_endorsement: not-contacted
+  - title: "Problems and results on combinatorial number theory"
+    authors: ["Paul Erdős"]
+    id: "https://users.renyi.hu/~p_erdos/1973-21.pdf#page=9"
+    type: paper
+    location: "1973, Section 5, pages 124–125"
+    relationship: background
+    note: "The problem asks for improved bounds. A constant-factor estimate for the minimum is outside the present result."
+  - title: "ProofCouncil: an LLM agent for solving open mathematical problems"
+    id: "https://arxiv.org/abs/2607.09474"
+    type: paper
+    location: "Appendix A, Theorem A.1"
+    relationship: background
+    note: "Schmitt et al. supply the matching upper scale. The Lean proof of the lower estimate is independent of it."
+
+related_formalizations:
+  - id: "https://github.com/juankysoriano/erdos-539-fans/tree/ffa3e8cd1239de94dc5efd07eb2fd7285d5217b2"
+    relationship: adapts
+    note: "Same project. The Lean 4.34.1 lower bound and its dependencies are ported to modules and Lean 4.37.1 here."
+  - id: "https://github.com/sarimsarfraz/erdos539-results/tree/3d11824d437fb9d4e8a11d93a18145404573bf74"
+    relationship: builds-on
+    note: "We port 22 source files for elementary dimension extraction, positive parts, prime factorization and the threshold. See vendor/NOTICE.md."
+  - id: "https://github.com/KitaKen1/erdos-539-sqrt-disproof/tree/78e0a02a462321e110c182b58e48dbbb8280ad4b"
+    relationship: builds-on
+    note: "Kenta Kitamura's integer encoding and related lemmas enter through the Sarfraz–Ahmed code."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/539.lean"
+    relationship: adapts
+    note: "We include the definitions through the earlier code. The comparison states the bound directly for finite sets, including the variant with zero."
+
+classification:
+  arxiv: [math.NT, math.CO]
+  msc2020: ["11B75", "11B30", "05A20"]
+
+status:
+  scope: >-
+    The two finite lower bounds with exponent denominator 2080. All theorems
+    used in these bounds are proved in the submitted tree and its dependencies.
+    There are no assumed literature results in the formal proof. The two
+    deliberate statement placeholders occur only in FansChallenge.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: Palomar539.positive_lower
+      file: lean/FansSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: Palomar539.including_zero
+      file: lean/FansSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6"]
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        Read public mathematical sources and formalizations. Derived the
+        two-sided induction, wrote the exposition, developed the Lean proofs
+        and adapted the upstream source files. Ran Lean, Lake, a fresh kernel
+        replay and Python finite checks.
+      prompting_notes: >-
+        Juan Soriano asked for research on open Erdős problems, reproducible
+        proofs, comparison with previous work and accurate public attribution.
+    - method: agent
+      models: ["GPT-6"]
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        Separate Codex work reviewed the mathematics, candidate precedents and
+        correspondence of the Lean conclusions with the conjecture.
+  notes: >-
+    Juan Soriano initiated and directs the project and maintains the repository.
+    Codex produced the new mathematical argument, Lean proofs, checks and text.
+    No personal check of the mathematics by Juan or human peer review is claimed.
+
+fidelity:
+  divergences: >-
+    Both statements concern all ordered pairs and use natural-number division.
+    The first requires positive inputs. The second permits zero, including the
+    convention 0/0 = 0 in Lean, and uses n instead of n+1 on the lower side.
+    The written estimate with 184 and the matching upper construction are
+    outside the compared declarations. Novelty is unknown.
+
+review:
+  status: agent-reviewed
+  reviewers: ["OpenAI Codex (GPT-6), separate review"]
+  notes: >-
+    A separate review of the formal endpoints of the release checked their
+    interpretation and axioms. The project also tested finite instances and
+    rejection of altered bounds. This is an automated internal review.
+    No endorsement of these statements by the cited authors is claimed.
+
+alignment:
+  namespace: Palomar539
+  statements:
+    - source: "Supplement, equation (1)"
+      lean: Palomar539.positive_lower
+      module: FansSolution
+      status: proved
+      note: "The underlying proof is GcdFans.cofactor_scale."
+    - source: "Supplement, Section 4, allowing zero"
+      lean: Palomar539.including_zero
+      module: FansSolution
+      status: proved
+      note: "Apply GcdFans.threshold_scale and the inequality from the threshold to an individual set."
+acknowledgements: >-
+  The included upstream material credits Sarim Sarfraz, Wali Ahmed,
+  Kenta Kitamura and the Formal Conjectures Authors. See vendor/NOTICE.md.

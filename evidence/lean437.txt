@@ -1,0 +1,52 @@
+ℹ [4213/4285] Replayed Audit539
+info: lean/Audit539.lean:11:0: 'GcdFans.concatenate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/Audit539.lean:12:0: 'GcdFans.peak_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/Audit539.lean:13:0: 'GcdFans.signed_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/Audit539.lean:14:0: 'GcdFans.weighted_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/Audit539.lean:15:0: 'GcdFans.projection_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [4266/4285] Replayed Erdos539.Factorization
+info: lean/Erdos539/Factorization.lean:359:0: 'Erdos539Geometry.factorization_cofactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/Erdos539/Factorization.lean:360:0: 'Erdos539Geometry.exponentSet_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/Erdos539/Factorization.lean:361:0: 'Erdos539Geometry.positiveDifferences_exponentSet_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/Erdos539/Factorization.lean:363:0: 'Erdos539Geometry.realExponentSet_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/Erdos539/Factorization.lean:364:0: 'Erdos539Geometry.realPositiveDifferences_realExponentSet_card' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: lean/Erdos539/Factorization.lean:366:0: 'Erdos539Geometry.integerExponentSet_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/Erdos539/Factorization.lean:367:0: 'Erdos539Geometry.integerPositiveDifferences_integerExponentSet_card' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: lean/Erdos539/Factorization.lean:369:0: 'Erdos539Geometry.integerDifferences_integerExponentSet_card_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: lean/Erdos539/Factorization.lean:370:0: 'Erdos539Geometry.realPositiveDifferences_integerToReal_image_card' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [4274/4285] Replayed Erdos539.Threshold
+info: lean/Erdos539/Threshold.lean:96:0: 'Erdos539.cofactorThreshold_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/Erdos539/Threshold.lean:97:0: 'Erdos539.cofactorThreshold_succ_ge_of_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [4280/4285] Replayed ScaleAudit
+info: lean/ScaleAudit.lean:10:0: GcdFans.cofactor_scale {A : Finset ℕ} (hA : A.Nonempty) (hp : ∀ a ∈ A, 0 < a) :
+  √(↑A.card / 2) * 2 ^ √(Real.log ↑A.card / Real.log 2 / 2080) ≤
+    ↑(Finset.image (fun p => p.1 / p.1.gcd p.2) (A ×ˢ A)).card
+info: lean/ScaleAudit.lean:11:0: GcdFans.threshold_scale {n : ℕ} (hn : 0 < n) :
+  √(↑n / 2) * 2 ^ √(Real.log ↑n / Real.log 2 / 2080) ≤ ↑(Erdos539.cofactorThreshold (n + 1))
+info: lean/ScaleAudit.lean:12:0: 'GcdFans.common_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/ScaleAudit.lean:13:0: 'GcdFans.parts_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/ScaleAudit.lean:14:0: 'GcdFans.avg_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/ScaleAudit.lean:15:0: 'GcdFans.fan_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/ScaleAudit.lean:16:0: 'GcdFans.geometric_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/ScaleAudit.lean:17:0: 'Erdos539Geometry.exists_elementary_integer_dimension_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/ScaleAudit.lean:18:0: 'GcdFans.integer_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/ScaleAudit.lean:19:0: 'GcdFans.cofactor_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/ScaleAudit.lean:20:0: 'GcdFans.threshold_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (4285 jobs).
+Palomar539.positive_lower {A : Finset ℕ} (hA : A.Nonempty) (hp : ∀ a ∈ A, 0 < a) :
+  √(↑A.card / 2) * 2 ^ √(Real.log ↑A.card / Real.log 2 / 2080) ≤
+    ↑(Finset.image (fun p => p.1 / p.1.gcd p.2) (A ×ˢ A)).card
+Palomar539.including_zero {n : ℕ} (hn : 0 < n) {A : Finset ℕ} (hA : A.card = n + 1) :
+  √(↑n / 2) * 2 ^ √(Real.log ↑n / Real.log 2 / 2080) ≤ ↑(Finset.image (fun p => p.1 / p.1.gcd p.2) (A ×ˢ A)).card
+'Palomar539.positive_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Palomar539.including_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying FansSolution with --fresh
+PASS  Lean 4.37.1 fresh replay FansSolution

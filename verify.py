@@ -27,6 +27,10 @@ def run(args, cwd=ROOT, success=True):
 
 def check_lean():
     for path in (ROOT/"lean").rglob("*.lean"):
+        if path == ROOT/"lean"/"FansChallenge.lean":
+            if path.read_text().count("  sorry") != 2:
+                raise SystemExit("Unexpected Comparator statement file")
+            continue
         if re.search(r"\b(?:sorry|admit|axiom|native_decide|unsafe|implemented_by)\b",
                      path.read_text()):
             raise SystemExit(f"Review forbidden token in {path.name}")
@@ -78,9 +82,22 @@ def main():
     args = parser.parse_args()
     print(run([sys.executable, "-B", "review/check.py"]).stdout.strip())
     check_lean()
+    with tempfile.TemporaryDirectory() as d:
+        endpoint = Path(d)/"CheckEndpoints.lean"
+        endpoint.write_text("import FansSolution\n#print axioms Palomar539.positive_lower\n"
+                            "#print axioms Palomar539.including_zero\n")
+        log = run(["lake", "env", "lean", str(endpoint)]).stdout
+        if set(re.findall(r"'([^']+)' depends on axioms:", log)) != {
+            "Palomar539.positive_lower", "Palomar539.including_zero"
+        }:
+            raise SystemExit("Missing comparison endpoints")
+        if any(set(a.strip() for a in ax.split(",")) != AXIOMS
+               for ax in re.findall(r"depends on axioms:\s*\[([^\]]*)\]", log)):
+            raise SystemExit("Unexpected comparator endpoint axioms")
+        print(log.strip())
     controls()
     if args.fresh:
-        for module in AUDITS:
+        for module in [*AUDITS, 'FansSolution']:
             print(run(["lake", "env", "leanchecker", "--fresh", "-v", module]).stdout.strip())
             print(f"PASS  fresh kernel replay of {module} and its imports")
 

@@ -1,5 +1,9 @@
-import Assembly
-import Budget
+module
+
+public import Assembly
+public import Budget
+
+@[expose] public section
 
 /-! Audit of the finite transfer and scalar inequalities.
 No full formalization of the asymptotic statement is implied. -/

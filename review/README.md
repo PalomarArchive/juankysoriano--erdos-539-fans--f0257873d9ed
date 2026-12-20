@@ -14,7 +14,7 @@ This release contains a written proof of the logarithmic correction scale conjec
 
 ## Formal checks
 
-Use Lean 4.34.1 with the Mathlib revision in the manifest and Python 3.10 or later. Run the [commands at the root](../README.md#verification). To repeat the kernel checks individually, run
+Use Lean 4.37.1 with the Mathlib revision in the manifest and Python 3.10 or later. Run the [commands at the root](../README.md#verification). To repeat the kernel checks individually, run
 
 ~~~sh
 lake env leanchecker --fresh -v Assembly

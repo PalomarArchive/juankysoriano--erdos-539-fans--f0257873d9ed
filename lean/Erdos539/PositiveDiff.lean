@@ -3,11 +3,16 @@ Copyright 2026 Kenta Kitamura
 SPDX-License-Identifier: Apache-2.0
 Imports updated for Lean 4.34.1 by OpenAI Codex for the Juan Soriano project.
 -/
-import Mathlib.Data.Finset.Sigma
-import Mathlib.Basic.Real.Basic
-import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Positivity
+/- Module header and exports updated for Lean 4.37.1 by OpenAI Codex for the Juan Soriano project. -/
+module
+
+public import Mathlib.Data.Finset.Sigma
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Positivity
+
+@[expose] public section
 
 /-! Coordinatewise positive differences and the disjoint fiber count. -/
 namespace Erdos539Geometry

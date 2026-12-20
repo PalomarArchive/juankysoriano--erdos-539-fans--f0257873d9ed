@@ -1,2 +1,4 @@
-import Erdos539.ElementaryDimension
-import Erdos539.Threshold
+module
+
+public import Erdos539.ElementaryDimension
+public import Erdos539.Threshold

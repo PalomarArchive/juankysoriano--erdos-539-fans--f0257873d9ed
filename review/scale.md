@@ -21,7 +21,7 @@ The [original article](../paper/fans.pdf) gives a stronger numerical bound with 
 
 ## Replay
 
-Install Lean 4.34.1 through Elan and use the exact Mathlib revision in the manifest. Run from the repository root with Python 3.10 or later.
+Install Lean 4.37.1 through Elan and use the exact Mathlib revision in the manifest. Run from the repository root with Python 3.10 or later.
 
 ~~~sh
 lake exe cache get $(cat review/mathlib.txt)
@@ -30,7 +30,7 @@ lake env lean lean/ScaleAudit.lean
 lake env leanchecker --fresh -v ScaleAudit
 ~~~
 
-For the finite checks, all 14 axiom checks, four negative controls and both fresh replays, run `python3 verify.py --fresh` after the build. The verifier checks the roster for each audit and rejects any reported dependency outside `propext`, `Classical.choice` and `Quot.sound`. The clean source must compile before a negative control can pass. The new controls change the exponent denominator to one and replace the threshold at $n+1$ with the empty-set threshold. A rejected edit shows the supplied proof fails on the changed statement.
+For the finite checks, 14 internal axiom checks, two final endpoint checks, four negative controls and three fresh replays, run `python3 verify.py --fresh` after the build. The verifier checks the roster for each audit and rejects any reported dependency outside `propext`, `Classical.choice` and `Quot.sound`. The clean source must compile before a negative control can pass. The new controls change the exponent denominator to one and replace the threshold at $n+1$ with the empty-set threshold. A rejected edit shows the supplied proof fails on the changed statement.
 
 ## Proof map
 

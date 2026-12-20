@@ -3,9 +3,14 @@ Copyright 2026 Sarim Sarfraz
 SPDX-License-Identifier: Apache-2.0
 Proof updated for Lean 4.34.1 by OpenAI Codex for the Juan Soriano project.
 -/
-import Erdos539.ElementaryExtraction
-import Erdos539.CoordinateCounting
-import Mathlib.Data.Fintype.EquivFin
+/- Module header and exports updated for Lean 4.37.1 by OpenAI Codex for the Juan Soriano project. -/
+module
+
+public import Erdos539.ElementaryExtraction
+public import Erdos539.CoordinateCounting
+public import Mathlib.Data.Fintype.EquivFin
+
+@[expose] public section
 
 namespace Erdos539Geometry
 noncomputable section

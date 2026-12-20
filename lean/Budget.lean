@@ -2,9 +2,13 @@
 Copyright 2026 Juan Soriano. SPDX-License-Identifier: Apache-2.0
 Project led by Juan Soriano. Proof and code by OpenAI Codex (GPT-6).
 -/
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-! Logarithmic inequalities in the weighted fan induction and final projection.
 All quantities standing for logarithms in the paper have base two. -/

@@ -7,8 +7,13 @@ The minimum-attainment and positive-subset arguments are adapted from Kitamura,
 Erdos539Asymptotic.lean, revision recorded in vendor-sources/kitamura-sqrt/SOURCE.json.
 Imports updated for Lean 4.34.1 by OpenAI Codex for the Juan Soriano project.
 -/
-import Erdos539.Factorization
-import Mathlib.Order.Lattice.Nat
+/- Module header and exports updated for Lean 4.37.1 by OpenAI Codex for the Juan Soriano project. -/
+module
+
+public import Erdos539.Factorization
+public import Mathlib.Order.Lattice.Nat
+
+@[expose] public section
 
 namespace Erdos539
 open scoped Finset

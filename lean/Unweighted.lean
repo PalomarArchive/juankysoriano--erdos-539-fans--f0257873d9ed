@@ -2,7 +2,11 @@
 Copyright 2026 Juan Soriano. SPDX-License-Identifier: Apache-2.0
 Project led by Juan Soriano. Proof and code by OpenAI Codex (GPT-6).
 -/
-import FanLogs
+module
+
+public import FanLogs
+
+@[expose] public section
 
 /-! A direct quantitative variant. Power intervals for the two fan sizes
 let us afford a small extra exponent loss at each split. -/
@@ -168,7 +172,7 @@ theorem compare_parts [Fintype ι] [DecidableEq ι] {F E : Finset (ι → ℝ)}
 set_option maxHeartbeats 600000 in
 theorem fan_estimate (d : ℕ) (hd : 1 ≤ d) : FanEstimate.{u} d := by
   induction d using Nat.strong_induction_on with
-  | h d ih =>
+  | ind d ih =>
     intro ι ft hi F hF
     let _ : DecidableEq (ι → ℝ) := Classical.decEq _
     let _ : DecidableEq ι := Classical.decEq _

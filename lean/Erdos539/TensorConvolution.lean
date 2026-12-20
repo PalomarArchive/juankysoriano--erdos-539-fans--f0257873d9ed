@@ -3,8 +3,13 @@ Copyright 2026 Sarim Sarfraz
 SPDX-License-Identifier: Apache-2.0
 Proof updated for Lean 4.34.1 by OpenAI Codex for the Juan Soriano project.
 -/
-import Erdos539.ScalarConvolution
-import Erdos539.DownsetCells
+/- Module header and exports updated for Lean 4.37.1 by OpenAI Codex for the Juan Soriano project. -/
+module
+
+public import Erdos539.ScalarConvolution
+public import Erdos539.DownsetCells
+
+@[expose] public section
 
 namespace Erdos539Geometry
 noncomputable section

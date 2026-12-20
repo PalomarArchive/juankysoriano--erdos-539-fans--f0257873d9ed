@@ -1,5 +1,5 @@
 The logarithmic correction in Erdős Problem 539
-Version 1.1.0 · 20 December 2026
+Palomar comparison for version 1.1.0 · 20 December 2026
 
 Juan Soriano (@juankysoriano) initiated and leads this project.
 OpenAI Codex (GPT-6) developed and wrote the new mathematical arguments,
@@ -17,6 +17,6 @@ and gives the relevant references. No outside endorsement is implied.
 The 22 files in lean/Erdos539 are drawn from Sarim Sarfraz and Wali
 Ahmed's Lean development with work by Kenta Kitamura and definitions by
 the Formal Conjectures Authors. The original source headers, licenses
-and notices are retained. The seven modified files also carry notices
-of porting changes. See vendor/NOTICE.md, vendor/UPSTREAM_NOTICES.md
+and notices are retained. The source files carry notices
+of changes to imports, proofs or module boundaries. See vendor/NOTICE.md, vendor/UPSTREAM_NOTICES.md
 and the license files under vendor/ for exact credits and revision.

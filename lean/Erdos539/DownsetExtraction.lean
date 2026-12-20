@@ -2,9 +2,14 @@
 Copyright 2026 Sarim Sarfraz
 SPDX-License-Identifier: Apache-2.0
 -/
-import Erdos539.SupportConvolution
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Algebra.Order.Floor.Semiring
+/- Module header and exports updated for Lean 4.37.1 by OpenAI Codex for the Juan Soriano project. -/
+module
+
+public import Erdos539.SupportConvolution
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Algebra.Order.Floor.Semiring
+
+@[expose] public section
 
 namespace Erdos539Geometry
 noncomputable section

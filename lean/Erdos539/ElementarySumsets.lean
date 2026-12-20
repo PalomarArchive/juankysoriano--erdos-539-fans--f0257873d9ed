@@ -2,8 +2,13 @@
 Copyright 2026 Sarim Sarfraz
 SPDX-License-Identifier: Apache-2.0
 -/
-import Erdos539.PrefixTreeBasics
-import Mathlib.Combinatorics.Additive.PluenneckeRuzsa
+/- Module header and exports updated for Lean 4.37.1 by OpenAI Codex for the Juan Soriano project. -/
+module
+
+public import Erdos539.PrefixTreeBasics
+public import Mathlib.Combinatorics.Additive.PluenneckeRuzsa
+
+@[expose] public section
 
 namespace Erdos539Geometry
 noncomputable section

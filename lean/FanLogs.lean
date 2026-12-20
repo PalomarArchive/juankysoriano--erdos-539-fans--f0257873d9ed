@@ -2,10 +2,14 @@
 Copyright 2026 Juan Soriano. SPDX-License-Identifier: Apache-2.0
 Project led by Juan Soriano. Proof and code by OpenAI Codex (GPT-6).
 -/
-import Rows
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
+module
+
+public import Rows
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-! Exact logarithmic inequalities for the finite fan argument. -/
 

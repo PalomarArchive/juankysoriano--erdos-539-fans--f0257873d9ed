@@ -2,7 +2,11 @@
 Copyright 2026 Juan Soriano. SPDX-License-Identifier: Apache-2.0
 Project led by Juan Soriano. Proof and code by OpenAI Codex (GPT-6).
 -/
-import Orthants
+module
+
+public import Orthants
+
+@[expose] public section
 
 /-! A common class of points in a product gives one large row and one
 large column. The columns may use targets anywhere in each full row. -/

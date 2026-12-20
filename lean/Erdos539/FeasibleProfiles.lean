@@ -2,7 +2,12 @@
 Copyright 2026 Sarim Sarfraz
 SPDX-License-Identifier: Apache-2.0
 -/
-import Erdos539.ProfileStack
+/- Module header and exports updated for Lean 4.37.1 by OpenAI Codex for the Juan Soriano project. -/
+module
+
+public import Erdos539.ProfileStack
+
+@[expose] public section
 
 namespace Erdos539Geometry
 noncomputable section

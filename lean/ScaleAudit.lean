@@ -1,4 +1,8 @@
-import Scale
+module
+
+public import Scale
+
+@[expose] public section
 
 /-! Scale of the correction, including the bridge to the catalogue definition.
 The uniform proof uses 2080 in the denominator of the exponent. -/

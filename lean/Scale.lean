@@ -2,8 +2,12 @@
 Copyright 2026 Juan Soriano. SPDX-License-Identifier: Apache-2.0
 Project led by Juan Soriano. Proof and code by OpenAI Codex (GPT-6).
 -/
-import Unweighted
-import Erdos539
+module
+
+public import Unweighted
+public import Erdos539
+
+@[expose] public section
 
 /-! Dimension reduction followed by the two-sided fan estimate.
 The explicit constant is weaker than in the weighted proof. -/

@@ -2,11 +2,15 @@
 Copyright 2026 Juan Soriano. SPDX-License-Identifier: Apache-2.0
 Project led by Juan Soriano. Proof and code by OpenAI Codex (GPT-6).
 -/
-import Assembly
-import Mathlib.Data.Fintype.Powerset
-import Erdos539.Fibers
-import Mathlib.Tactic.Linarith
-import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
+module
+
+public import Assembly
+public import Mathlib.Data.Fintype.Powerset
+public import Erdos539.Fibers
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
+
+@[expose] public section
 
 /-! Selection of a large sign mask with at most half the coordinates.
 We use strict inequalities on one side and keep ties on the other side. -/

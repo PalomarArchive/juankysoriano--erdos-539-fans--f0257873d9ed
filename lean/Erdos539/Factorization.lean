@@ -5,11 +5,16 @@ Adapted imports for Lean v4.29.0-rc8 by Sarim Sarfraz and Codex.
 See vendor-sources/kitamura-sqrt/SOURCE.json.
 Imports updated for Lean 4.34.1 by OpenAI Codex for the Juan Soriano project.
 -/
-import Mathlib.Data.Nat.Factorization.Basic
-import Mathlib.Data.Finset.Prod
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Positivity
-import Mathlib.Basic.Real.Basic
+/- Module header and exports updated for Lean 4.37.1 by OpenAI Codex for the Juan Soriano project. -/
+module
+
+public import Mathlib.Data.Nat.Factorization.Basic
+public import Mathlib.Data.Finset.Prod
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Basic.Real.Basic
+
+@[expose] public section
 
 /-!
 # Prime exponent model for Erdős problem 539
