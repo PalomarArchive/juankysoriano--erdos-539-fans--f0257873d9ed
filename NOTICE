@@ -1,0 +1,15 @@
+The logarithmic correction in Erdős Problem 539
+Version 1.0.0 · 20 December 2026
+
+Juan Soriano (@juankysoriano) initiated and leads this project.
+OpenAI Codex (GPT-6) developed and wrote the mathematics, Lean proofs,
+tests and article.
+
+The software is distributed under the Apache License, Version 2.0.
+The paper, TeX sources and explanatory text are licensed under
+Creative Commons Attribution 4.0 International.
+https://creativecommons.org/licenses/by/4.0/
+
+Lean and Mathlib are separate dependencies with their original licenses.
+The article credits the work of Sarfraz and Ahmed and of Schmitt et al.
+and gives the relevant references. No outside endorsement is implied.

@@ -1,0 +1,13 @@
+name = "fans539"
+version = "1.0.0"
+defaultTargets = ["Fans539"]
+srcDir = "lean"
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "d13f23b723b8a846827a245b89c10fc7d3f11612"
+
+[[lean_lib]]
+name = "Fans539"
+roots = ["Assembly", "Budget", "Audit539"]

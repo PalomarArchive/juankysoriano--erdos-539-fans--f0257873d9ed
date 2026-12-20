@@ -1,0 +1,30 @@
+Clean project build using pinned dependency cache
+Commands
+  lake --wfail build
+  python3 -u verify.py --fresh
+
+2026-12-20T12:41:49Z
+Lean (version 4.34.1, arm64-apple-darwin24.6.0, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+Python 3.14.3
+Build completed successfully (2041 jobs).
+PASS      1109  both blocks nonconstant
+PASS     16384  dimension splits
+PASS      4095  integer sets and zero extension
+PASS         8  layer identities
+PASS     16898  median tests
+PASS     74636  orthants
+PASS      4606  projection and cell tests
+PASS     17103  reflections
+PASS         2  rejected variants
+PASS     70243  sets
+PASS     70662  signed concatenations
+'GcdFans.concatenate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdFans.peak_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdFans.signed_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdFans.weighted_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdFans.projection_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS  all five declarations use standard axioms only
+PASS  Lean rejected one extra output per vertical value
+PASS  Lean rejected insufficient quadratic budget
+replaying Audit539 with --fresh
+PASS  fresh kernel replay of Audit539 and its imports

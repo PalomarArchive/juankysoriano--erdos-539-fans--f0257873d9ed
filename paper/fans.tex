@@ -1,0 +1,261 @@
+% CC BY 4.0. See the contribution statement on the last page.
+\input{layout.tex}
+\newcommand{\shortname}{GCD quotients}
+\hypersetup{pdftitle={The logarithmic correction in Erdős Problem 539},
+pdfsubject={Positive differences, signed fans and the conjecture of Sarfraz and Ahmed}}
+\newcommand{\sa}{\href{https://doi.org/10.5281/zenodo.23481037}{Sarfraz and Ahmed}}
+\newcommand{\sch}{\href{https://arxiv.org/pdf/2607.09474\#page=11}{Schmitt et al.}}
+\newcommand{\erdos}{\href{https://users.renyi.hu/~p_erdos/1973-21.pdf\#page=9}{Erdős}}
+\newcommand{\fcpage}{\href{https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/539.lean}{Formal Conjectures}}
+\newcommand{\card}[1]{\left|#1\right|}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\mab}{M_+^\alpha M_-^{1-\alpha}}
+\begin{document}
+\startpaper{POSITIVE DIFFERENCES\quad·\quad NUMBER THEORY}{The logarithmic correction\\in Erdős Problem 539}
+
+\textbf{Abstract.} How few distinct integers $a/\gcd(a,b)$ can an $n$-element set generate? We prove a lower bound of $\sqrt n\,\exp(c\sqrt{\log n})$. Together with the upper bound of \sch{}, this proves Conjecture~1.5 of \sa{}. The proof couples the two directions of an anchored difference count. A change of weights in the induction controls the imbalance between these counts. We also obtain a bound with the sharp exponent and a singly exponential loss in every dimension.
+
+\section{1\quad The scale of the correction}
+
+For a nonempty finite set $A$ of positive integers put
+\[
+  Q(A)=\{a/\gcd(a,b):a,b\in A\}, \qquad h(n)=\min_{|A|=n}|Q(A)|.
+\]
+All logarithms in the proofs have base two. We write $\exp$ for the natural exponential.
+
+\thm{Theorem 1}For every integer $n\ge1$,
+\begin{equation}\label{main}
+  h(n)\ \ge\ \sqrt{n/2}\,2^{\sqrt{(\log n)/184}}.
+\end{equation}
+Consequently $\log(h(n)/\sqrt n)=\Theta(\sqrt{\log n})$ as $n\to\infty$.
+
+\subhead{Scope}\erdos{} asked in 1973, §5, p.~125, for an improvement of his bounds and discussed the limit of $\log h(n)/\log n$. The latter was determined by \sch{}, Appendix~A, who obtained the upper bound $\sqrt n\,\exp(C\sqrt{\log n})$. The previous lower bound of \sa{}, Theorem~1.1, has $\sqrt{\log n/\log\log n}$ in the exponent. Our result determines the order of the logarithmic correction. The leading constant in that logarithm and the order of $h(n)$ up to a constant multiplier remain open here.
+
+\subhead{Geometric form}For $z\in\RR^d$ put $z_i^+=\max(z_i,0)$ and let
+\[
+ D(F)=\{(x-y)^+:x,y\in F\}.
+\]
+Taking prime exponents converts $A$ to a set $F$ of $n$ vectors with $|Q(A)|=|D(F)|$. Indeed, the exponent of each prime in $a/\gcd(a,b)$ is the positive part of the exponent difference. Conversely, translate finite integer vectors to the nonnegative orthant and use one prime per coordinate. This is the formulation of \href{https://doi.org/10.2307/2589556}{Granville and Roesler}.
+
+\newpage
+\section{2\quad Combining the two signs}
+
+Let $F\subset\RR^d$ have $N\ge1$ points. For $\sigma\in\{+1,-1\}$ define
+\[
+ f_\sigma(a,F)=\card{\{(\sigma(z-a))^+:z\in F\}},\qquad
+ M_\sigma(F)=\max_{a\in F} f_\sigma(a,F).
+\]
+We call the set counted by $f_\sigma$ a fan. Both maxima are at most $|D(F)|$. Their anchors can differ. For example, on a line they are attained at opposite ends.
+
+Use the exponents of \sa{}, Theorem~1.2,
+\[
+ u_1=1,\qquad
+ u_d=\min_{\substack{p+s=d\\p,s\ge1}}\frac{u_p+u_s}{1+u_p+u_s}\quad (d\ge2).
+\]
+They decrease weakly with $d$. Indeed one can increase the first part of a minimizing split by one and use induction. Also $d/(2d-1)\le u_d\le1$. For the lower bound use convexity of $v(x)=x/(2x-1)$ for $x\ge1$, so $v(p)+v(s)\ge2v(d/2)=d/(d-1)$. Applying the increasing map $t\mapsto t/(1+t)$ proves the induction.
+
+\thm{Theorem 2}Let $\eps_d=2^{-3d}$. For every $d\ge1$ and $|\alpha-1/2|\le\eps_d$,
+\begin{equation}\label{weighted}
+   M_+(F)^\alpha M_-(F)^{1-\alpha}\ \ge\ 2^{-7d}N^{u_d}.
+\end{equation}
+
+\subhead{Choosing an orthant}Induct on $d$. In dimension one both maxima are $N$. Reflect the whole set through the origin if necessary to arrange $M_+\ge M_-$, replacing $\alpha$ by $1-\alpha$ under reflection. We suppress the argument $F$ in these two maxima.
+
+For $a,z\in F$ let $I(a,z)=\{i:z_i>a_i\}$. The masks $I(a,z)$ and $I(z,a)$ are disjoint, so at least half the ordered pairs have $|I(a,z)|\le d/2$. Fix an anchor $a$ with at least $N/2$ such targets, then a single mask $I$ occurring on a set $E$ of at least $N/2^{d+1}$ of them. Write
+\[
+ p=|I|,\quad s=d-p,\quad X=\pi_I E,\quad Y=\pi_{I^c} E .
+\]
+The two fans at $a$ recover the respective projections on this mask, including all ties in the second block. Thus
+\begin{equation}\label{orient}
+ p\le s,\qquad |X|\le M_+,\qquad |Y|\le M_-.
+\end{equation}
+If $p=0$, then $M_+\ge M_-\ge |E|$, which proves~\eqref{weighted}. Henceforth $p\ge1$ and we write points of $E$ as $(x,y)\in X\times Y$.
+
+\newpage
+\section{3\quad Balancing the horizontal fans}
+
+Write $E^y=\{x:(x,y)\in E\}$. For each $(x,y)\in E$ put $f_\pm=f_\pm(x,E^y)$, measured in the full row. Define
+\[
+ t=u_p+u_s,\qquad \eta=\eps_s/4,\qquad \beta=\tfrac12-2\eta,\qquad
+ P=f_+^\beta f_-^{1-\beta}.
+\]
+We group points by $r=\lfloor\log(f_+/f_-)\rfloor$. There is a class $T$ of size $m$ with
+\begin{equation}\label{class}
+ m\ge(\eta/4)\,2^{-\eta|r|}|E|
+   \ge 2^{-d-3s-5-\eta|r|}N .
+\end{equation}
+Indeed, the sum of $2^{-\eta|r|}$ over integers $r$ is $1+2/(2^\eta-1)\le4/\eta$, since $2^\eta-1\ge\eta\ln 2$ and $\eta\le1/32$.
+
+Let $\lambda$ be a median of $P$ on $T$, so at least half its points have $P\le\lambda$ and at least half have $P\ge\lambda$. In the first half, choose one row with a set $H$ of at least $m/(2|Y|)$ horizontal coordinates. As $2^r\le f_+/f_-<2^{r+1}$, every such point satisfies
+\[
+ f_+\le\lambda\,2^{(1-\beta)(r+1)},\qquad
+ f_-\le\lambda\,2^{-\beta r}.
+\]
+These bounds hold for $M_\pm(H)$ as well, since restricting targets can only shrink a fan. Put $\gamma=\beta-2\eta\,\operatorname{sgn}(r)$, with $\operatorname{sgn}(0)=0$. Then $|\gamma-1/2|\le4\eta=\eps_s\le\eps_p$. Induction in dimension $p$ gives
+\[
+ 2^{-7p}\Big(\frac m{2|Y|}\Big)^{u_p}
+ \le M_+(H)^\gamma M_-(H)^{1-\gamma}
+ \le\lambda\,2^{\gamma(1-\beta)+(\gamma-\beta)r}.
+\]
+In particular
+\begin{equation}\label{median}
+  \lambda\ \ge\ 2^{-7p-1+2\eta|r|}
+                    \Big(\frac m{2|Y|}\Big)^{u_p}.
+\end{equation}
+This is the reason for allowing a small range of exponents in Theorem~2. If the two horizontal fan sizes are very different, the factor $2^{2\eta|r|}$ offsets the smaller class in~\eqref{class}.
+
+In the second half choose one column $x_*$ with a set $V$ of at least $m/(2|X|)$ vertical coordinates. The row used for $H$ need not meet this column. For every $y\in V$, the horizontal fans at $(x_*,y)$ in $E^y$ have sizes at least
+\begin{equation}\label{cutoffs}
+ b_+=\lambda\,2^{(1-\beta)r},\qquad
+ b_-=\lambda\,2^{-\beta(r+1)}.
+\end{equation}
+
+\newpage
+\section{4\quad Combining the rows and the column}
+
+We apply the concatenation in \sa{}, Lemma~4.1, to each sign separately. Fix a sign $\sigma$. Choose $y_\sigma\in V$ maximizing the vertical fan in $V$. For every distinct output $w$ in this fan, choose one $y\in V$ with $(\sigma(y-y_\sigma))^+=w$. At the anchor $(x_*,y_\sigma)\in E$, targets $(x,y)$ with $x\in E^y$ give the outputs
+\[
+  \big((\sigma(x-x_*))^+,w\big).
+\]
+There are at least $b_\sigma$ of these by~\eqref{cutoffs}. Distinct $w$ give disjoint sets of outputs. This argument uses all of $E^y$ as targets, even when only one point of that row lies in the chosen class. It follows separately in each sign that
+\begin{equation}\label{join}
+ M_\sigma\ge b_\sigma M_\sigma(V).
+\end{equation}
+
+Since $|\beta-1/2|\le\eps_s$, the induction hypothesis in dimension $s$ gives
+\begin{align*}
+ M_+^\beta M_-^{1-\beta}
+ &\ge\lambda\,2^{-\beta(1-\beta)}M_+(V)^\beta M_-(V)^{1-\beta}\\
+ &\ge \frac{\lambda}{2}\,2^{-7s}
+                  \Big(\frac m{2|X|}\Big)^{u_s}.
+\end{align*}
+Insert~\eqref{median}, use~\eqref{orient}, then~\eqref{class}. The result is
+\begin{align}
+ M_+^{\beta+u_s} M_-^{1-\beta+u_p}
+   &\ge 2^{-7d-2+2\eta|r|}(m/2)^t \notag\\
+   &\ge 2^{-7d-2-t(d+3s+6)}\,2^{(2-t)\eta|r|}N^t.\label{gain}
+\end{align}
+Here $1\le t\le2$. Thus the second power of two in the last line is at least one. Also $2+t(d+3s+6)\le7dt$, since $s\le d-1$ and $d\ge2$.
+
+Take the $(1+t)$-th root. The resulting exponent of $M_+$ is
+\[
+ \frac{\beta+u_s}{1+t}
+ =\frac12-\frac{\eps_s+u_p-u_s}{2(1+t)}
+ \ \le\ \frac12-\eps_d\ \le\ \alpha .
+\]
+Indeed $u_p\ge u_s$ and $\eps_s\ge8\eps_d$. As $M_+\ge M_-$, shifting the exponent up to $\alpha$ can only increase the left side with the complementary exponent on $M_-$. Finally $t/(1+t)\ge u_d$ by definition. This proves Theorem~2.\proofend
+
+\subhead{Why the orientation matters}The larger of $u_p,u_s$ is paired with the smaller of the two fan bounds in~\eqref{gain}. Choosing the orthant before orienting the two maxima would lose this inequality.
+
+\newpage
+\section{5\quad A projection onto original coordinates}
+
+We give a short variant of the compression argument of \sa{}, Theorem~7.1. Only a large projection is needed. The use of a pair of reflected sets gives a direct difference-set estimate.
+
+\thm{Lemma 3}Let $S\subset\RR^D$ have $n\ge1$ elements and $|S-S|\le Kn$. There is a set $J$ of at most $\lfloor\log(2K)\rfloor$ original coordinates for which
+\[
+  |\pi_J S|\ \ge\ n/(16K^3).
+\]
+
+\subhead{Proof}Compress in one coordinate by replacing each nonempty parallel fiber of size $a$ by the interval of integers $0,\ldots,a-1$, keeping the other coordinates fixed. Applying this operation in the same coordinate to two sets $U,V$ cannot increase $|U+V|$. At a fixed sum of the other coordinates the resulting fiber is a union of initial intervals. Its size is the largest $a+b-1$ over pairs of contributing fibers. Before compression each such pair already produced at least $a+b-1$ sums, by listing the two fibers in order.
+
+Apply this simultaneously to $S$ and $-S$ through all coordinates, once each in the same order. At every stage the two sets differ by reflection in the remaining coordinates. Indeed corresponding fibers have the same size, so compression makes their new labels identical. Thus both final sets are the same set $A\subset\Z_{\ge0}^D$ and
+\[
+ |A|=n,\qquad |A+A|\le|S-S|\le Kn.
+\]
+It is a downset. Decreasing a previously compressed coordinate can only enlarge the fiber in the next coordinate, so earlier downward closure is preserved.
+
+For every set $J$ of coordinates we have $|\pi_J A|\le|\pi_J S|$. At a step outside $J$ the projection is unchanged. For a step in $J$, fix the other coordinates in $J$. The compressed fiber in the projection has the size of the largest contributing fiber. The original projected fiber contains every contributing fiber.
+
+For each $a\in A$ choose $2a_i$ or $2a_i-1$ independently on its positive coordinates, using zero elsewhere. All $2^{|\supp a|}$ vectors lie in $A+A$ by downward closure. These sets of vectors are disjoint for different $a$, since rounding half a vector upward recovers $a$. Hence
+\[
+ \sum_{a\in A}2^{|\supp a|}\le Kn .
+\]
+Set $r=\lfloor\log(2K)\rfloor$ and let $E$ contain the points of $A$ supported on at most $r$ coordinates. Every excluded point contributes more than $2K$, so $|E|\ge n/2$.
+
+\newpage
+\section{6\quad The lower bound}
+
+To finish Lemma~3, put $P=\max_{|J|\le r}|\pi_J S|$. For any $z\in E+E$ the support of $z$ has at most $2r$ elements. In a representation $z=a+b$, $a,b\in E$, nonnegativity puts $\supp a$ inside $\supp z$. There are at most $2^{2r}$ choices for $J=\supp a$. With $J$ fixed, $a$ is determined by its projection, giving at most $|\pi_J A|\le P$ options. Each determines $b$. Thus
+\[
+ n^2/4\le |E|^2\le |E+E|\,2^{2r} P\le Kn(2K)^2P,
+\]
+as required.\proofend
+
+\subhead{Proof of Theorem 1}Take the $n$ prime-exponent vectors $F$ from Section~1 and write $q=|D(F)|$. Every difference is the difference of its positive and negative parts, both in $D(F)$. Thus $n\le |F-F|\le q^2$. Put
+\[
+ K=q^2/n,\qquad T=\log(2K)\ge1,\qquad X=\log n .
+\]
+Lemma~3 gives a projection $S$ with $d\le T$ coordinates and $m$ distinct points, where
+\[
+ \log m\ge X-\log(16K^3)\ge X-4T .
+\]
+If $m=1$, then $X\le4T\le46T^2$. Otherwise $d\ge1$. Projection commutes with positive parts, so $q\ge |D(S)|$. By Theorem~2 with $\alpha=1/2$,
+\[
+ \tfrac12(X+T-1)=\log q
+ \ \ge\ u_d\log m-7d
+ \ \ge\ u_d(X-4T)-7d .
+\]
+Using $1/(4d-2)\le u_d-1/2$ yields
+\[
+ \frac{X}{4d-2}\le(4u_d+1/2)T+7d\le\tfrac{23}2 T .
+\]
+In either case $X\le46T^2$. Hence $\log(q/\sqrt n)=(T-1)/2\ge\sqrt{X/184}-1/2$. This gives~\eqref{main}. Section~7 recalls the matching upper bound.\proofend
+
+\subhead{Including zero}The \fcpage{} definition ranges over nonnegative integers. Write $h_0(n)$ for that convention. For $n\ge2$,
+\[
+ h_0(n)=\min\{h(n),1+h(n-1)\}.
+\]
+Adjoining zero contributes zero, and positive inputs divided by their gcd with zero give one, which was present already. Lean uses $0/0=0$ on naturals. The two conventions therefore give the same order for the logarithmic correction.
+
+\newpage
+\section{7\quad The upper construction}
+
+For completeness, we derive the upper scale of \sch{}, Theorem~A.1, from the gluing identity of \sa{}, Proposition~3.1. We track the constant because the dimension grows with $n$.
+
+For each power of two $d$ and integer $W\ge1$ construct $F_d\subset\Z^d$ with $W^{2d-1}$ points and
+\[
+ |D(F_d)|\le C_d W^d,\qquad
+ |F_d-F_d|\le C_d W^{2d-1},\qquad C_d=6^d/3 .
+\]
+For $d=1$ take $0,\ldots,W-1$. Given $F_d$ choose an integer $L$ larger than twice every coordinate diameter. With $\mathbf1$ the vector of $d$ ones, put
+\[
+ F_{2d}=\{(x+jL\mathbf1,y-jL\mathbf1):
+         x,y\in F_d,\quad j=0,\ldots,W-1\}.
+\]
+The levels are disjoint, giving $W^{4d-1}$ points. Write $a=|D(F_d)|$ and $b=|F_d-F_d|$. Equal levels contribute at most $a^2$ positive differences. At distinct levels the signed level gap determines which block survives. That block has at most $b$ outputs at each gap. Full differences have at most $b^2$ possibilities at each signed gap. Hence
+\[
+ |D(F_{2d})|\le a^2+2(W-1)b,\qquad
+ |F_{2d}-F_{2d}|\le(2W-1)b^2 .
+\]
+The two bounds follow by induction since $C_{2d}=3C_d^2$.
+
+For $n\ge2$ choose $\sqrt{\log n}\le d<2\sqrt{\log n}$ with $d$ a power of two and take $W=\lceil n^{1/(2d-1)}\rceil$. Retain any $n$ points, translate and encode as in Section~1. As $W\le2n^{1/(2d-1)}$,
+\[
+ \log h(n)\le\frac{\log n}{2}+\frac{\log n}{4d-2}+d\log 12
+ =\frac{\log n}{2}+O(\sqrt{\log n}).
+\]
+This completes the proof of the order assertion.\proofend
+
+\subhead{Example}At $W=2$ the first three dimensions in the construction are $1,2,4$, with $2,8,128$ points, respectively. In dimension two the two levels give four positive differences internally and three in each direction across levels. The ten outputs illustrate why controlling full differences matters to the next step.
+
+\newpage
+\section{8\quad Verification and credit}
+
+\subhead{What is checked}This is a written proof. The \href{\repo/releases/tag/v1.0.0}{versioned repository} supplies the following checks, with commands and the dependency revision in the review guide.
+
+\begin{itemize}
+\setlength\itemsep{4pt}
+\item In \href{\repo/blob/v1.0.0/lean/Assembly.lean}{\texttt{Assembly.lean}}, the theorem \texttt{concatenate} handles arbitrary output maps on the two blocks. Apply \texttt{peak\_transfer} twice for~\eqref{join}, once per sign, with the ceiling of $b_\sigma$ from~\eqref{cutoffs} as an integer lower bound. The two vertical anchors may differ. The theorem \texttt{signed\_product} records the ordinary product of these bounds.
+\item In \href{\repo/blob/v1.0.0/lean/Budget.lean}{\texttt{Budget.lean}}, \texttt{weighted\_step} proves the last induction inequality given the logarithms of the class, median and column estimates. The theorem \texttt{projection\_budget} gives $X\le46T^2$ under the displayed numerical hypotheses in Section~6.
+\item The \href{\repo/blob/v1.0.0/review/check.py}{independent finite tests} check actual fan outputs for both signs, arithmetic examples with and without zero, the level construction, and the induction inequalities at small dimensions. They include two intentionally false variants.
+\end{itemize}
+
+The choice of groups and medians, the complete induction, the compression lemma and the passage to integers rely on the written proofs in Sections~2--7.
+
+\subhead{Related work}For the geometric formulation see \href{https://doi.org/10.2307/2589556}{Granville and Roesler}. See also \href{https://doi.org/10.1017/S0963548308009139}{Holzman, Lev and Pinchasi}. \sch{} record the earlier seminar announcements of Bollobás and Leader. \href{https://github.com/sonpham-org/erdos-539-lower-bound}{Pham} reported an earlier quantitative estimate. \href{https://github.com/KitaKen1/erdos-539-formal-conjectures}{Kitamura} treated the exponent and formal conventions. We use the notation and fixed-dimensional exponents of \sa{} and adapt their compression and disjoint-cell argument. Our two signed maxima are combined by a weighted product. The ratio classes and the change of weights allow a single anchor to control both projections.
+
+\subhead{Contributions}Juan Soriano (@juankysoriano) initiated and leads the project. OpenAI Codex (GPT-6) developed and wrote the mathematical arguments, Lean proofs, checks and article. Separate Codex work contributed to the proofs and internal review. Human verification, external endorsement and priority are not claimed. Corrections and dated references are welcome via the \href{\repo}{project repository}.
+\end{document}

@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: >-
+  Cite this release as a project led by Juan Soriano (@juankysoriano).
+  OpenAI Codex (GPT-6) developed and wrote the mathematics, Lean proofs,
+  checks and paper. Keep the contribution statement with the citation.
+title: "The logarithmic correction in Erdős Problem 539"
+type: software
+authors:
+  - family-names: Soriano
+    given-names: Juan
+    website: "https://github.com/juankysoriano"
+version: "1.0.0"
+date-released: "2026-12-20"
+repository-code: "https://github.com/juankysoriano/erdos-539-fans"
+url: "https://github.com/juankysoriano/erdos-539-fans/releases/tag/v1.0.0"
+license: Apache-2.0
+abstract: >-
+  Proof of the logarithmic correction scale conjectured by Sarfraz and
+  Ahmed. Includes Lean checks of finite fan composition and two numerical
+  inequalities. The full proof is written. The article, explanatory text
+  and TeX are separately licensed under CC BY 4.0.
+keywords:
+  - Erdős problems
+  - positive differences
+  - additive combinatorics
+  - Lean
