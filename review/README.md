@@ -1,4 +1,6 @@
-# Reproducing the checks
+# Checking the weighted proof from v1.0.0
+
+For the complete Lean proof of the lower scale with constant 2080, read the [supplement guide](scale.md). The scope statements below concern the original article and its five audited declarations.
 
 This release contains a written proof of the logarithmic correction scale conjectured by [Sarfraz and Ahmed](https://doi.org/10.5281/zenodo.23481037). The main comparison up to constant factors in $h(n)$ remains open here.
 

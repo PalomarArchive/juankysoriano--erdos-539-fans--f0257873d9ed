@@ -1,0 +1,36 @@
+PASS      1109  both blocks nonconstant
+PASS     16384  dimension splits
+PASS      4095  integer sets and zero extension
+PASS         8  layer identities
+PASS     16898  median tests
+PASS     74636  orthants
+PASS      4606  projection and cell tests
+PASS     17103  reflections
+PASS         2  rejected variants
+PASS     70243  sets
+PASS     70662  signed concatenations
+'GcdFans.concatenate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdFans.peak_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdFans.signed_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdFans.weighted_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdFans.projection_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS  all 5 declarations from Audit539 use standard axioms only
+GcdFans.cofactor_scale {A : Finset ℕ} (hA : A.Nonempty) (hp : ∀ a ∈ A, 0 < a) :
+  √(↑A.card / 2) * 2 ^ √(Real.log ↑A.card / Real.log 2 / 2080) ≤
+    ↑(Finset.image (fun p => p.1 / p.1.gcd p.2) (A ×ˢ A)).card
+GcdFans.threshold_scale {n : ℕ} (hn : 0 < n) :
+  √(↑n / 2) * 2 ^ √(Real.log ↑n / Real.log 2 / 2080) ≤ ↑(Erdos539.cofactorThreshold (n + 1))
+'GcdFans.common_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdFans.parts_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdFans.avg_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdFans.fan_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdFans.geometric_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos539Geometry.exists_elementary_integer_dimension_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdFans.integer_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdFans.cofactor_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdFans.threshold_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS  all 9 declarations from ScaleAudit use standard axioms only
+PASS  Lean rejected one extra output per vertical value
+PASS  Lean rejected insufficient quadratic budget
+PASS  Lean rejected unsupported strengthening in the integer statement
+PASS  Lean rejected use of the empty set threshold for all cardinalities

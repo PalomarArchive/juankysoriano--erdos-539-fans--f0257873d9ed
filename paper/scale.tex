@@ -1,0 +1,142 @@
+% CC BY 4.0. See the contribution statement on the last page.
+\input{layout.tex}
+\newcommand{\shortname}{A proof in Lean}
+\fancyfoot[L]{\footnotesize\color{muted}20 December 2026\quad v1.1.0\quad
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}}
+\hypersetup{pdftitle={Two directions suffice. A proof in Lean for the logarithmic correction in Erdős 539},
+pdfsubject={Finite sets of integers, positive differences and the lower bound of Sarfraz and Ahmed's Conjecture 1.5}}
+\newcommand{\sa}{\href{https://doi.org/10.5281/zenodo.23481037}{Sarfraz and Ahmed}}
+\newcommand{\sch}{\href{https://arxiv.org/pdf/2607.09474\#page=11}{Schmitt et al.}}
+\newcommand{\article}{\href{\repo/blob/v1.0.0/paper/fans.pdf}{the original article}}
+\newcommand{\module}[1]{\href{\repo/blob/v1.1.0/lean/#1.lean}{\texttt{#1}}}
+\newcommand{\card}[1]{\left|#1\right|}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\begin{document}
+\startpaper{SUPPLEMENT\quad·\quad FORMAL PROOF}{Two directions suffice\\for the logarithmic correction}
+
+\textbf{Abstract.} We give a second proof of the lower bound required by Conjecture~1.5 of \sa{}. The proof is formalized in Lean, from the finite set of integers to an explicit numerical inequality. The main simplification is a partition of the points according to two integers, one for each direction of a difference.
+
+\section{1\quad The integer statement}
+
+Let $A$ be a set of $n\ge1$ positive integers. All logarithms are base two. Put
+\[
+  Q(A)=\{a/\gcd(a,b):a,b\in A\}, \qquad h(n)=\min_{|A|=n}|Q(A)|.
+\]
+\thm{Theorem}Every such $A$ satisfies
+\begin{equation}\label{lower}
+  |Q(A)|\ \ge\ \sqrt{n/2}\,2^{\sqrt{(\log n)/2080}}.
+\end{equation}
+
+The Lean statement \href{\repo/blob/v1.1.0/lean/Scale.lean}{\texttt{GcdFans.cofactor\_scale}} expands $Q(A)$ directly as the image of $A\times A$. With the upper bound of \sch{}, Appendix~A, this gives
+\[
+ \log\big(h(n)/\sqrt n\big)=\Theta(\sqrt{\log n}).
+\]
+Indeed, after taking logs, the lower bound is $\sqrt{(\log n)/2080}-1/2$. For $\log n\ge2080$ this is at least half the square-root term.
+
+\subhead{Scope}The formal result is the lower bound~\eqref{lower}. The upper bound comes from the construction in the cited preprint. The stronger lower bound in \article{} has 184 in place of 2080 and uses a different, weighted induction. The two lower bounds give the same order of the logarithmic correction. Determining $h(n)$ up to a constant multiplier remains open here.
+
+\subhead{Why use both directions?}For each prime the exponent in $a/\gcd(a,b)$ is the positive part of the exponent difference. The reverse quotient recovers the part lost at that coordinate. The two counts together allow us to split the coordinates and use the same estimate recursively on each part.
+
+\newpage
+\section{2\quad A geometric inequality}
+
+For $z\in\RR^d$ write $z^+_i=\max(z_i,0)$. For a nonempty finite set $F\subset\RR^d$, $N=|F|$ and $\sigma\in\{+1,-1\}$, put
+\[
+ D(F)=\{(z-a)^+:z,a\in F\}, \qquad
+ f_\sigma(a,F)=\card{\{(\sigma(z-a))^+:z\in F\}}.
+\]
+Write $M_\sigma(F)=\max_{a\in F} f_\sigma(a,F)$ and $L(F)=\tfrac12\log(M_+(F)M_-(F))$. The maxima can have different anchors. Each is at most $|D(F)|$.
+
+\thm{Lemma}For every integer $d\ge1$,
+\begin{equation}\label{main}
+  L(F)\ge v_d\log N-11d,\qquad v_d=\tfrac12+\frac1{8d-4}.
+\end{equation}
+
+\subhead{Proof}Induct on $d$. Take $N>1$, the singleton case being immediate. Exchange the signs if necessary so that $M_+\ge M_-$. In the description below we may reflect all coordinates to do this.
+
+For $a,z\in F$ let $I(a,z)=\{i:z_i>a_i\}$. This set is disjoint from $I(z,a)$, so at least half the ordered pairs have $|I(a,z)|\le d/2$. Choose an anchor with at least $N/2$ such targets. There are at most $2^d$ masks. One mask $I$ therefore occurs on a set $E$ of at least $N/2^{d+1}$ targets. Write $p=|I|$ and $s=d-p$.
+
+On $I$ the forward differences recover the coordinates of the targets. On its complement the reverse differences recover the remaining coordinates, including ties. Thus $E$ can be viewed as a subset of a product $X\times Y$ of its projections, with
+\[
+  p\le s,\qquad |X|\le M_+,\qquad |Y|\le M_-.
+\]
+If $p=0$, then $M_+\ge M_-\ge |E|$ proves~\eqref{main}. This includes $d=1$.
+
+\subhead{Two integers per point}Now $1\le p\le s$ and $d\ge2$. Let $E^y=\{x:(x,y)\in E\}$, $k=16d^2$ and $\eps=1/k$. Label each $(x,y)$ by the pair of integers
+\[
+ j_\sigma(x,y)=\left\lfloor k\frac{\log f_\sigma(x,E^y)}{\log N}\right\rfloor
+ \quad(\sigma=+1,-1).
+\]
+The labels include the endpoint $k$. A class $T$ of size $m$ satisfies
+\[
+ m\ \ge\ \frac{N}{2^{d+1}(k+1)^2}\ \ge\ 2^{-11d}N.
+\]
+Indeed $d<2^d$ gives $k+1\le 2^{5+2d}$ and $5d+11\le11d$.
+\newpage
+\section{3\quad Joining the two estimates}
+
+Select a row $H$ and a column $V$ of $T$, viewed as sets of horizontal and vertical coordinates respectively, such that
+\[
+  |H|\ge m/M_-,\qquad |V|\ge m/M_+ .
+\]
+These choices are independent. If the column is based at $x_*$, set
+\[
+ b_\sigma=\min_{y\in V} f_\sigma(x_*,E^y).
+\]
+The two minima need not occur at the same point. Every point of $T$ has horizontal fan size at most $N^\eps b_\sigma$ in direction $\sigma$, since the logarithms in its label differ by at most $(\log N)/k$. Restricting targets to $H$ only reduces the fan sizes, so
+\[
+ M_\sigma(H)\le N^\eps b_\sigma.
+\]
+
+For each sign take an anchor $y_\sigma$ attaining $M_\sigma(V)$. For every distinct vertical output choose one $y\in V$ producing it. At $(x_*,y_\sigma)$, targets $(x,y)$ with $x\in E^y$ provide at least $b_\sigma$ distinct outputs above that vertical output. The target row is the full row of $E$. Distinct vertical outputs give disjoint collections. This proves
+\[
+ M_\sigma(F)\ \ge\ b_\sigma M_\sigma(V).
+\]
+Taking logarithms for both signs and averaging gives
+\[
+ L(F)\ge L(H)+L(V)-\eps\log N.
+\]
+
+Put $a=\log M_+$, $b=\log M_-$ and $t=v_p+v_s$. Induction yields
+\begin{align*}
+ L(F)&\ge t\log m-v_p b-v_s a-11d-\eps\log N\\
+     &\ge (t-\eps)\log N-tL(F)-11d(1+t).
+\end{align*}
+Here $a\ge b$ and $v_p\ge v_s$ give $v_p b+v_s a\le tL(F)$. Finally convexity gives $t\ge1+1/(2d-2)$, so
+\[
+ t-(1+t)v_d\ \ge\ \frac{1}{8(d-1)(2d-1)}\ >\ \eps .
+\]
+Division by $1+t$ proves~\eqref{main}.\proofend
+
+\info{The sign split, row and column estimates, logarithmic partition and induction are in \module{Orthants}, \module{Rows}, \module{FanLogs} and \module{Unweighted}, respectively. The concatenation uses \module{Assembly} and the construction of \sa{}, Lemma~4.1.}
+\newpage
+\section{4\quad Returning to integers}
+
+Write $q=|Q(A)|$. Send each positive integer in $A$ to its vector of prime exponents, retaining only primes that occur. This gives a set $S$ of $n$ integer vectors with $|D(S)|=q$, by unique factorization. The two positive parts of opposite differences determine the original difference, giving
+\[
+ n\le|S-S|\le q^2 .
+\]
+Set $K=q^2/n$, $X=\log n$ and $T=\log(2K)=1+2\log q-X\ge1$.
+
+Use the elementary dimension estimate of \sa{}, Theorem~7.1, in its \href{\repo/blob/v1.1.0/lean/Erdos539/ElementaryDimension.lean}{formalized version}. There is a nonempty finite set $B\subset\RR^d$ with $|D(B)|\le q$ and
+\[
+ d\le\ceil{\log(2K^2)}\le2T,\qquad
+ |B|\ge\frac{n}{1024K^{10}},\qquad \log|B|\ge X-10T.
+\]
+If $d=0$ then $|B|=1$, so $X\le10T$. Otherwise~\eqref{main} gives
+\[
+ \tfrac12(X+T-1)=\log q\ \ge\ v_d(X-10T)-11d .
+\]
+Thus
+\[
+ \frac{X}{8d-4}\le(10v_d+1/2)T+11d\le\tfrac{65}{2}T.
+\]
+In either case $X\le520T^2$. Therefore $\log(q/\sqrt n)=(T-1)/2\ge\sqrt{X/2080}-1/2$, as claimed.\proofend
+
+\subhead{Allowing zero}For $n\ge1$, any set of $n+1$ nonnegative integers contains $n$ positive ones. The quotient set only shrinks on restriction. Thus the same right side of~\eqref{lower} bounds the zero-inclusive threshold at $n+1$ from below. This is \texttt{GcdFans.threshold\_scale} in \module{Scale}.
+
+\subhead{Verification}The \href{\repo/blob/v1.1.0/review/scale.md}{review guide} identifies the exact statements and commands. The dependencies on prime exponents, the dimension estimate and the threshold definition are included in the replay. See the \href{\repo/blob/v1.1.0/vendor/NOTICE.md}{source record} for credits to Sarim Sarfraz, Wali Ahmed, Kenta Kitamura and the Formal Conjectures Authors.
+
+\subhead{Contributions}Juan Soriano (@juankysoriano) initiated and leads the project. OpenAI Codex (GPT-6) developed and wrote the new argument, code and article. Separate Codex work reviewed the result. No human peer review or priority claim is implied.
+\end{document}
